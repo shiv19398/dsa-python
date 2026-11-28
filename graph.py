@@ -29,7 +29,7 @@ add_edge("A", "B")
 add_edge("A", "C")
 add_edge("B", "D")
 
-print(graph)
+# print(graph)
 
 # Lets wrap everything in Class
 class Graph: 
@@ -54,11 +54,39 @@ class Graph:
     def __str__(self):
         return "\n".join(f"{n} -> {nbrs}" for n, nbrs in self.graph.items())
 
+    def bfs(self, start):
+        visited = [start]
+        queue = [start]
+
+        while queue:
+            node = queue.pop(0)
+            for nbrs in self.neighbours(node):
+                if nbrs not in visited:
+                    visited.append(nbrs)
+                    queue.append(nbrs)
+        return visited
+
 
 g = Graph()
 g.add_edge("A", "B")
 g.add_edge("A", "C")
 g.add_edge("B", "D")
+print(g.bfs("A"))
 
-print(g)
+# print(f"BFS: {g}")
+
+
+# Directed version
+# graph = {
+#     "A": ["B", "C"],
+#     "B": ["D"],
+#     "C": [],
+#     "D":[]
+# }
+
+directed_graph = Graph(directed=True)
+directed_graph.add_edge("A", "B")
+directed_graph.add_edge("A", "C")
+directed_graph.add_edge("B", "D")
+# print(directed_graph)
     
